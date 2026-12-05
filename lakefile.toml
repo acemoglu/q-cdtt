@@ -1,0 +1,7 @@
+name = "q-cdtt"
+version = "0.1.0"
+defaultTargets = ["LeanProof"]
+
+[[lean_lib]]
+name = "LeanProof"
+roots = ["LeanProof.QCDTT", "LeanProof.QCDTT.GapAll"]
