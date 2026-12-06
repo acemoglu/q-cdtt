@@ -5,7 +5,7 @@ Lean 4 formalisation accompanying the paper:
 > **Quantitative Conjugate Directed Type Theory with Internal Directed Cubical Syntax and Graded Confluence**  
 > Buğra Acemoğlu (2026)
 
-The formalisation is written in pure Lean 4 (zero external dependencies, zero `sorry`, zero custom axioms; 47 files, ~23,200 lines, 1,127 theorems and lemmas).
+The formalisation is written in pure Lean 4 (zero external dependencies, zero `sorry`, zero custom axioms; 46 files, ~23,200 lines, 1,127 theorems and lemmas).
 
 ## Building
 
@@ -29,7 +29,7 @@ Because the project has no external dependencies (including no Mathlib dependenc
 | Sec. 5.6: Cell equivalence and 0-anchored GPS/DHTT syntactic telemetry model | `Category.lean`, `DCategory.lean`, `DGpsModel.lean` |
 | Sec. 6: Stress tests (T1 duplication, T2 erasure, T3 k=4 groupoid collapse) | `Examples.lean`, `DExamples.lean`, `DStress.lean`, `DStressCubes.lean`, `DStressMore.lean` |
 | Machine-checked boundary results & counterexamples (stuck positive normal forms, SM boundary, untypeability of nested `iLam` 2-cubes) | `Limits/StuckAndBackward.lean`, `Limits/SmBoundary.lean`, `Limits/ICube2AndNF.lean`, `Limits/ReifyAndKan.lean`, `Limits/GpsEndpoints.lean`, `Limits/BidegreeFacts.lean` |
-| Additional gap checks and top-level import | `Gap/*.lean`, `GapAll.lean`, `QCDTT.lean` |
+| Additional gap checks and top-level import | `Gap/*.lean`, `GapAll.lean`, `LeanProof/QCDTT.lean` |
 
 ## License
 

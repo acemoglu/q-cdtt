@@ -27,7 +27,6 @@
   * `DSMRedex` — redex subject migration (paper `thm:sm-typing` (i)): `app_inv_gen`, `DHasType.redex_subject_migration` (`r ≥ 1`, `Δ₀ = 0`), `DHasType.redex_subject_migration_zero` (`r = 0`, unconditional)
   * `DTypeForm` — type formation `DIsType` (universe levels, `def:pi-level`, `Hom-Type`, `I-Path-Type`): scoping, inversion, weakening/substitution stability, typed unitors from `Hom-Type`, `DHasType.no_self_app` (`lem:no-omega`)
   * `DGpsModel` — `def:aux-gps-model` / `thm:gps` over `DHasType`: (D1)–(D6) carrier, (5a)/(5b) `CellEq` closures, `GPSModel` / `gpsModel`
-  * `ArgonCounterex` — stub; the refl-insulation statement is not recorded in this tree
 -/
 import LeanProof.QCDTT.Bidegree
 import LeanProof.QCDTT.Syntax
@@ -52,7 +51,6 @@ import LeanProof.QCDTT.InternalInterval
 import LeanProof.QCDTT.Examples
 import LeanProof.QCDTT.Category
 import LeanProof.QCDTT.DerivedCells
-import LeanProof.QCDTT.ArgonCounterex
 import LeanProof.QCDTT.DReductionCong
 import LeanProof.QCDTT.DInversion
 import LeanProof.QCDTT.DStressMore
