@@ -1,7 +1,7 @@
 /-
   Supplementary verification modules for the paper/Lean alignment.
-  Each module only adds new declarations on top of `LeanProof.QCDTT`; no existing
-  declaration is changed. Configured as a library root in `lakefile.toml`.
+  Collects the supplementary verification modules built on top of `LeanProof.QCDTT`.
+  Configured as a library root in `lakefile.toml`.
 -/
 import LeanProof.QCDTT.Gap.T
 import LeanProof.QCDTT.Gap.Gps

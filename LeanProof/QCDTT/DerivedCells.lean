@@ -1,5 +1,5 @@
 /-
-  Q-CDTT — Derived cells (slice B2).
+  Q-CDTT — Derived cubical cells, Kan composition, and reification.
 
   Directed Kan composition and the synthetic cubical engine are built from
   `iLam` / `RedWitness` (iso-mass). Reification is the crystal bridge

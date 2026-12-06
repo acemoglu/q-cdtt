@@ -1,8 +1,7 @@
 /-
   Q-CDTT — Graded open substitution (open arguments, `CtxAddMul`).
 
-  This module replaces the former `SubstBody` / `OpenSpine`-restricted,
-  Hom-heavy development.  Public theorems quantify over **arbitrary** terms:
+  Graded open substitution for arbitrary terms:
 
   * `subst_typing_open_at` — telescope version
       `Ξ, x :_r A @ d₁, Y ⊢ t : B @ D`   and   `Θ ⊢ a : A @ d₁`
@@ -1000,7 +999,7 @@ theorem subst_core {μ : Mode} {Γb : Ctx} {t : Term} {B : Ty} {D : Bidegree}
             (Ty.subst Ξ.length (shiftN Ξ.length a) A) B' d hB hT
             (by simpa [Ty.Closed.subst hB] using hmap)⟩
 
-/-! ## Public substitution theorems (no `SubstBody` / `OpenSpine`) -/
+/-! ## Public substitution theorems -/
 
 /--
 **Graded open substitution (telescope form).**

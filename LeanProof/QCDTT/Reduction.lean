@@ -502,7 +502,7 @@ merge `Y ⊕ r•Θ = Γ` give
 with `τ = tickAmount r d₁`, `Δ_β = deltaBeta r d₁` — exactly the right-hand
 side of `Step.beta` for the annotation `da = d₁`.
 
-No `SubstBody` is required: the proof is `subst_typing` (any term).
+Proved directly via `subst_typing` for arbitrary terms.
 -/
 theorem subject_migration_typing
     {μ : Mode} {Y Θ Γ : Ctx} {r : Nat} {A B : Ty} {t a : Term} {d₁ d₂ : Bidegree}

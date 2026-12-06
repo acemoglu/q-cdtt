@@ -1,5 +1,5 @@
 /-
-  Q-CDTTDep — scoping and occurrence infrastructure (stage D1).
+  Q-CDTT — De Bruijn scoping and variable-occurrence infrastructure.
 
   `Ty.Scoped` / `Term.Scoped` are the dependent-scope predicates: a binder
   raises the scope, and a `Π` codomain is scoped at `n + 1`. That is stricter

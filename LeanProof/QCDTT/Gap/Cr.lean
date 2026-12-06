@@ -1,5 +1,5 @@
 /-
-  Gap closures for `thm:cr`, `lem:aux-deginit-coords` (iii) and `def:termcube`.
+  Supplementary lemmas for `thm:cr`, `lem:aux-deginit-coords` (iii), and `def:termcube`.
 
   * `BSteps.congAppR0`, `thm_cr_operational`: the general CbV/CbN schedule at the
     erasure boundary `r = 0`.  The CbV argument run (`Cong-App-R₀`, any length) to a

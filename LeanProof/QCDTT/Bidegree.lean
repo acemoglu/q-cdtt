@@ -119,7 +119,7 @@ theorem shift_shift (Δ₁ Δ₂ : Nat) (d : Bidegree)
   · change (d.neg + Δ₁) + Δ₂ = d.neg + (Δ₁ + Δ₂)
     omega
 
-/-- Nat saturasyonu: `(a-b)-c = a-(b+c)` her zaman. -/
+/-- Truncated subtraction on `Nat`: `(a - b) - c = a - (b + c)` unconditionally. -/
 theorem shift_shift' (Δ₁ Δ₂ : Nat) (d : Bidegree) :
     shift Δ₂ (shift Δ₁ d) = shift (Δ₁ + Δ₂) d := by
   apply Bidegree.ext
@@ -136,7 +136,7 @@ theorem shift_add_left (Δ : Nat) (d₁ d₂ : Bidegree) (h : Δ ≤ d₁.pos) :
     omega
 
 /--
-Parallel shift additivity (Sprint 5): independent migrations on a tensor pair
+Parallel shift additivity: independent migrations on a tensor pair
 combine as a single budget on the summed bidegree.
 `𝒮_{Δ₁}(d₁) + 𝒮_{Δ₂}(d₂) = 𝒮_{Δ₁+Δ₂}(d₁+d₂)` whenever `Δᵢ ≤ dᵢ⁺`.
 -/

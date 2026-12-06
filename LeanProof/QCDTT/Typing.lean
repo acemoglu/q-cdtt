@@ -1,5 +1,5 @@
 /-
-  Q-CDTT — Mode-indexed bidegree typing (restored open-term metatheory).
+  Q-CDTT — Mode-indexed bidegree typing (closed-motive fragment).
 
   `HasType μ Γ t A d`
 
@@ -20,8 +20,8 @@
   `Hom` carriers/endpoints are *closed* (`Ty.Closed`, `Term.Closed`: no free
   variables).  This makes `Ty.subst` the identity on every type that can occur
   in a judgment, so that graded open substitution (`ParallelSubst.lean`) needs
-  no type-level substitution.  Dependent Π/iPath/Hom over *open* endpoints is
-  future work.
+  no type-level substitution.  Dependent Π/iPath/Hom over open endpoints is
+  developed in `DTyping.lean`.
 -/
 import LeanProof.QCDTT.Syntax
 import LeanProof.QCDTT.Scoped

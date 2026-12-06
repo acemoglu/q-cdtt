@@ -613,7 +613,7 @@ theorem iCube2_ex_confluence :
     T1_nf d23 (by decide) (by decide)
   exact ⟨h.1, h.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
 
-/-! ## Hom layer (slice B1a): cell, refl, comp-refl-l -/
+/-! ## Hom layer: cell, refl, comp-refl-l -/
 
 /--
 Crystal 1-cell. The paper's floor is `Δ_min(1) = 1`, so the endpoints are not
@@ -651,7 +651,7 @@ theorem comp_refl_c1_step :
       (Bidegree.shift 1 ((⟨0, 0⟩ : Bidegree) + ⟨0, 1⟩ + Bidegree.onePos)) :=
   subject_migration_comp_refl_l c1_typed
 
-/-! ## Groupoid inverse and whiskering (slice B1b) -/
+/-! ## Groupoid inverse and whiskering -/
 
 /-- `Δ_min(4) = 0`, so equi-degree endpoints are allowed and `d⁻ = 0`. -/
 def c4 : Term := .cell 4 A c c 0
@@ -696,7 +696,7 @@ theorem whiskerL_refl_c2 :
       (Bidegree.shift 1 ((⟨0, 0⟩ : Bidegree) + ⟨0, 1⟩ + Bidegree.onePos)) :=
   subject_migration_whiskerL_refl c2_typed
 
-/-! ## B2: Kan fill of two pair steps, iRefl, reification of `inner` -/
+/-! ## Kan fill of two pair steps, iRefl, and reification of `inner` -/
 
 open DerivedCells
 
@@ -784,7 +784,7 @@ theorem reify_inner_iLam :
     hA (by decide) (by decide) (by decide) inner_typed c_tick_typed
     (RedWitness.of_step_shift inner_beta_shift)
 
-/-! ## Closed-motive transport and dirJ (slice B3) -/
+/-! ## Closed-motive transport and dirJ -/
 
 /-- Payload `c'` of the transport example. Same carrier and degree as `c`. -/
 def c' : Term := kA

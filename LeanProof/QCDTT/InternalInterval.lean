@@ -5,7 +5,7 @@
   face substitution `evalFace`, `iAbs`, β/η, and directed function
   extensionality `dirFunExt`, plus 2-axis exchange on matrix cubes.
 
-  Adapted to the Hom-free syntax: applications are `Term.app r da f a`
+  Applications are self-describing: `Term.app r da f a`
   (`ITerm.appL` records `da`), typing is mode-indexed (`HasType μ …`), and
   `Π` carries its binder degree (`Π_r^{d₁}`).  Depends on `RedWitness` from
   `Syntax.lean`.

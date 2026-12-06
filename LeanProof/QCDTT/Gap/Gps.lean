@@ -1,5 +1,5 @@
 /-
-  Gap closures for `def:aux-gps-model` (M1)/(M2), `lem:aux-gps-dhtt` (`CellEq` identities),
+  Supplementary lemmas for `def:aux-gps-model` (M1)/(M2), `lem:aux-gps-dhtt` (`CellEq` identities),
   and `prop:reify-ipath` / `lem:aux-gps-synthetic` (mode-changing reification).
 -/
 import LeanProof.QCDTT
@@ -9,7 +9,7 @@ namespace Gap
 
 open Category DerivedCells GpsModel
 
-/-! ## (b) `lem:aux-gps-dhtt` (ii): the `CellEq` identities -/
+/-! ## `lem:aux-gps-dhtt` (ii): the `CellEq` identities -/
 
 theorem peelTicks_tick_refl (m k : Nat) (p : Term) :
     Term.peelTicks (.tick m (.refl k p)) = (m, .refl k p) := by
@@ -172,7 +172,7 @@ theorem dirJ_refl_tick_typed
   rw [hbd] at hred
   exact ⟨hbd, hred, hs, ht, CellEq.of_step hs⟩
 
-/-! ## (a) `GPSModel2`: `GPSModel` plus (M1) and (M2) -/
+/-! ## `GPSModel2`: `GPSModel` together with (M1) and (M2) -/
 
 /-- (M1) coherence-constructor typing at the (A1), (A3), (A5), (A7) bidegrees, each in all
 the bracketings of the corresponding degree axiom of `DirectedInf3Cat`. -/
@@ -324,7 +324,7 @@ theorem gpsModel2 : GPSModel2 where
   m1 := m1Law
   m2 := m2Law
 
-/-! ## (c) `prop:reify-ipath`: mode-changing reification
+/-! ## `prop:reify-ipath`: mode-changing reification
 
 `Cell-Gen` (`DHasType.cell`) takes its endpoints in `Mode.erased` and concludes in any mode,
 so erased (mode-0) inputs in `0Γ` give the cell in runtime mode. -/

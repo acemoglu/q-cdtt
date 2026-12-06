@@ -60,7 +60,7 @@ theorem cell_floor {μ : Mode} {Γ : Ctx} {k : Nat} {A : Ty} {p q : Term} {Δ : 
 /-! ## (2),(3) arithmetic of phase paths -/
 
 open DirectedCubical in
-/-- Lemma (c), first part. No hypotheses beyond `Δ ≥ 1` (no `Δ ≤ d⁺`, no `Σ ≥ 1`):
+/-- `lem:aux-dir-path`(c), first part (requires only `Δ ≥ 1`):
 the kinetic component is never truncated, only the active component is. -/
 theorem applyPath_shift_ne_of_pos (Δ : Nat) (hΔ : 1 ≤ Δ) (d : Bidegree) (Ψ : PhaseCtx) :
     applyPath Ψ (Bidegree.shift Δ d) ≠ d := by
@@ -71,7 +71,7 @@ theorem applyPath_shift_ne_of_pos (Δ : Nat) (hΔ : 1 ≤ Δ) (d : Bidegree) (Ψ
   omega
 
 open DirectedCubical in
-/-- Lemma (c), second part, unconditional: `Σ(Ψ) ≥ 1 ⇒ ap(Ψ,d) ≠ d`. -/
+/-- `lem:aux-dir-path`(c), second part: `Σ(Ψ) ≥ 1 ⇒ ap(Ψ,d) ≠ d`. -/
 theorem applyPath_ne_of_pos (d : Bidegree) (Ψ : PhaseCtx)
     (hΨ : 1 ≤ PhaseCtx.totalShift Ψ) : applyPath Ψ d ≠ d := by
   intro heq
@@ -81,7 +81,7 @@ theorem applyPath_ne_of_pos (d : Bidegree) (Ψ : PhaseCtx)
   omega
 
 open DirectedCubical in
-/-- The (c) kinetic strict-increase statement, as in the paper. -/
+/-- Kinetic strict-increase statement of `lem:aux-dir-path`(c). -/
 theorem applyPath_shift_neg_gt (Δ : Nat) (hΔ : 1 ≤ Δ) (d : Bidegree) (Ψ : PhaseCtx) :
     d.neg < (applyPath Ψ (Bidegree.shift Δ d)).neg := by
   rw [applyPath_neg]

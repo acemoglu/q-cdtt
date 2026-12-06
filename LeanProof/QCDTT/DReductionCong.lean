@@ -9,8 +9,7 @@
   of the paper's Theorem `thm:sm-typing`(v) provides), and the conclusion types
   the whole contractum at the migrated ambient bidegree.
 
-  Two cases need an extra hypothesis that the paper's one-line "follows from the
-  induction hypothesis" does not make explicit:
+  Two binder-carrying congruence cases carry an explicit sub-derivation hypothesis:
 
   * `congLam`: `Step.congLam` steps the body at the *lambda's* degree `d`, while
     `DHasType.lam` types the body at `d + r·d₁`. The IH therefore has to deliver the

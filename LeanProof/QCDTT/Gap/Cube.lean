@@ -1,5 +1,5 @@
 /-
-  Gap closures for `thm:ikan`, `thm:synthetic-cubical`(v), `lem:aux-inv`(iv),
+  Supplementary lemmas for `thm:ikan`, `thm:synthetic-cubical`(v), `lem:aux-inv`(iv),
   `thm:icube2` (flat Phase 1), `lem:aux-icube2-deg`(ii), `lem:aux-icube2-bounds`.
 -/
 import LeanProof.QCDTT

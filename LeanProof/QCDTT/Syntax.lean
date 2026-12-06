@@ -1,12 +1,12 @@
 /-
-  Q-CDTT — Resource + directed cubical syntax (restored open-term metatheory).
+  Q-CDTT — Resource-sensitive directed cubical and higher-cell syntax.
 
   Types : Univ | Base | Π_r^{d₁} A.B | A ⊗ B | iPath_Δ(A,t₀,t₁) | Hom_A^k(p,q)
   Terms : var | const | λ | app_{r,d_a} | pair | letPair | tick | iLam | iApp0 | iApp1
         | cell^k_{A,p,q}(d⁻) | refl_k | comp_k
 
-  Slice B1a only: Hom, crystal `cell`, `refl`, and `comp` (no inv, whisker, hcomp,
-  transport, or dirJ). Applications are self-describing: `Term.app r da f a`
+  Includes Hom cells, `refl`, `comp`, `inv`, whiskering, `hcomp2`, `transport`, and `dirJ`.
+  Applications are self-describing: `Term.app r da f a`
   fixes Δ_β / τ in untyped Step.
 -/
 import LeanProof.QCDTT.Bidegree

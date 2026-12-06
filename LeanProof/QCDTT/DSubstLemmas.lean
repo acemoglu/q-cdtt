@@ -1,5 +1,5 @@
 /-
-  Lemmas for the `DHasType` substitution induction. The induction itself is D2b-2.
+  Auxiliary shifting and commutation lemmas for the `DHasType` substitution induction (`DSubst.lean`).
 -/
 import LeanProof.QCDTT.DTyping
 import LeanProof.QCDTT.ParallelSubst
