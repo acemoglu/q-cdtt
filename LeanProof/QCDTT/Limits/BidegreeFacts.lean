@@ -1,6 +1,6 @@
 /-
-  Limits / negative results: Auxiliary Bidegree facts.
-  (Machine-checked boundary of what the Lean calculus proves; see paper/qcdtt/proofs/LEAN_GAP_REPORT.md.)
+  Limits / boundary results: Auxiliary Bidegree facts.
+  (Machine-checked boundary of what the bare `DHasType` judgment proves.)
 -/
 import LeanProof.QCDTT.DStress
 import LeanProof.QCDTT.DStressCubes
@@ -45,8 +45,8 @@ example : DHasType Mode.runtime [] (.lam 1 ⟨0, 0⟩ badHom (.var 0))
     simpa [badHom, Ty.shiftN, Ty.shift, Term.shift, Bidegree.add_def, Bidegree.smul_def] using hv
   · intro h; simp at h
 
--- 4. DHasType allows an outer variable y with d_y^+ = 1 inside a Hom codomain
--- (contrary to def:judgments prose claiming outer variables in codomains enforce d_x^+ = 0)
+-- 4. Bare `DHasType` checks scoping (`Ty.Scoped`), whereas endpoint crystal lookup
+-- (`Var-Zero`, d_x^+ = 0) is enforced by the type-formation judgment `DIsType` (`DTypeForm.lean`, Remark 3.1).
 def outerCtx : Ctx := [⟨0, .base 0, ⟨1, 0⟩⟩]
 
 def domWithOuterNonCrystal : Ty :=
@@ -108,7 +108,7 @@ example : DHasType Mode.runtime [⟨0, .base 1, ⟨0, 0⟩⟩] (.const 3) (.base
   have hc := DHasType.const Mode.runtime 1 3
   simpa [Term.shift, Ty.shift] using DHasType.weaken hc (B := .base 1) (dB := ⟨0, 0⟩) trivial
 
--- 9. Self-application x @_r x is genuinely untypable in DHasType (not proved in Lean repo)
+-- 9. Self-application `x @_r x` is untypable in `DHasType` (see also `DHasType.no_self_app` in `DTypeForm.lean`).
 theorem ty_ne_pi_self (r : Nat) (d₁ : Bidegree) (A B : Ty) : A ≠ .pi r d₁ A B := by
   intro h
   have hlt : sizeOf A < sizeOf (Ty.pi r d₁ A B) := by

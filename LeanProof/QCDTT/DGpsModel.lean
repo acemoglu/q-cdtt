@@ -141,8 +141,7 @@ def GCell.comp {μ : Mode} {Γ₁ Γ₂ Γ : Ctx} {k : Nat} {A : Ty} {p q w φ�
 /-- `def:aux-gps-model` over `DHasType`: carrier data (D1)–(D6) (objects, points, cells,
 identities, composites), the typed unitors (C1)–(C2), groupoid inversion for `k ≥ 4`,
 the degree/cube/synthetic axioms via `base`, and the cell-equivalence closures.
-NOT bundled here: the companion laws (M1) and (M2) (see `proofs/PAPER_LEAN_MAP.md`, row
-`thm:gps`). Their Lean counterparts live in separate files and are not part of this structure. -/
+The companion laws (M1) and (M2) are bundled in `LeanProof/QCDTT/Gap/Gps.lean` (`GPSModel2`). -/
 structure GPSModel : Prop where
   obj_scoped : ∀ o : GObj, Ty.Scoped o.Γ.length o.A
   cell_endpoints : ∀ {μ : Mode} (c : GCell μ),

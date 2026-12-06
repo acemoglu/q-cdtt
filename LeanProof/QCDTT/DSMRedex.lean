@@ -1,6 +1,6 @@
 /-
-  Redex-level subject migration (option (a), restricted to the paper's `thm:sm-typing` (i)
-  with `r ≥ 1` and `Δ₀ = 0`).
+  Redex-level subject migration (restricted to the paper's `thm:sm-typing` (i)
+  with `r ≥ 1` and `Δ₀ = 0`, plus the unconditional `r = 0` case).
 
   * `app_inv_gen`: inversion of a derivable `app r da (lam r bd1 A b) a`
     (cases: the `app` constructor and `weaken0`).

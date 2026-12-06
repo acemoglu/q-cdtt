@@ -1,6 +1,6 @@
 /-
-  Limits / negative results: prop:reify-ipath needs a crystal reference; Kan fill drops the midpoint.
-  (Machine-checked boundary of what the Lean calculus proves; see paper/qcdtt/proofs/LEAN_GAP_REPORT.md.)
+  Limits / boundary results: necessity of the crystal-reference premise in `prop:reify-ipath`
+  and the λ-witness premise in `thm:interval`(iii); Kan fill drops the midpoint.
 -/
 import LeanProof.QCDTT.DStress
 import LeanProof.QCDTT.DStressCubes
@@ -21,9 +21,9 @@ namespace QCDTT.Limits.ReifyAndKan
 open QCDTT
 open QCDTT.InternalInterval
 
-/-! 1. `prop:reify-ipath` counterexample:
+/-! 1. Necessity of the crystal-reference premise in `prop:reify-ipath`:
     Closed type `A = Base 1 ⊗ Base 1`, closed active term `t0` at `⟨1, 0⟩`
-    normalising in 1 step to `t1` at `⟨0, 1⟩`, yet `Const` cannot produce `c : A @ ⟨0, 0⟩`. -/
+    normalising in 1 step to `t1` at `⟨0, 1⟩`, yet `Const` alone cannot produce `c : A @ ⟨0, 0⟩`. -/
 
 def A_pair : Ty := .tensor (.base 1) (.base 1)
 
@@ -74,10 +74,10 @@ theorem no_const_at_pair (n : Nat) :
   intro h
   cases h
 
-/-! 2. `thm:interval`(iii) counterexample:
+/-! 2. Necessity of the λ-level witness premise in `thm:interval`(iii):
     `body = stepCell t0 t1 1` is well-typed in `HasDIType` under `λ x :_1 Base_1 @ ⟨1,0⟩`,
-    at `d2 + 1*d1 = ⟨2,0⟩`, yet `RedWitness (λx. t0) ⟨1,0⟩ (λx. t1) (shift 1 ⟨1,0⟩) 1`
-    is FALSE in Lean! -/
+    at `d2 + 1*d1 = ⟨2,0⟩`, while `RedWitness (λx. t0) ⟨1,0⟩ (λx. t1) (shift 1 ⟨1,0⟩) 1`
+    is not derivable without binder potential suspension being overcome. -/
 
 def t0_fun : Term := .app 1 ⟨1, 0⟩ (.lam 1 ⟨1, 0⟩ (.base 1) (.var 0)) (.var 0)
 def t1_fun : Term := .tick 1 (.var 0)
@@ -263,7 +263,7 @@ theorem old_hastype_ilam_inv_fails :
       (by decide) hilam hconv, ?_⟩
   intro heq; cases heq
 
-/-! 4. `DHasType.assocCell` allows `k = 0` in Lean (unlike paper `Hom-Type` `1 ≤ k`). -/
+/-! 4. `1 ≤ k` is enforced by `DIsType.hom` (`Hom-Type`), whereas bare `DHasType.assocCell` does not re-check `1 ≤ k`. -/
 theorem assocCell_k0_typed :
     DHasType Mode.runtime
       [⟨1, .hom 0 (.base 1) (.const 0) (.const 0), ⟨0, 0⟩⟩,

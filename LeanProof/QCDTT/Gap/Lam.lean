@@ -3,7 +3,7 @@ import LeanProof.QCDTT
 namespace QCDTT
 namespace Gap
 
-/-! ## ITEM 1: `lem:aux-inv`(iii), abstraction-spine inversion -/
+/-! ## `lem:aux-inv`(iii): abstraction-spine inversion -/
 
 /--
 **`lem:aux-inv`(iii).** If `Γ ⊢_μ e : T @ d` and `peelTicks e = (m, lam r bd₁ A t)`, then
@@ -55,7 +55,7 @@ theorem lam_spine_inversion_zero {μ : Mode} {Γ : Ctx} {r : Nat} {bd₁ : Bideg
 #print axioms lam_spine_inversion_pi
 #print axioms lam_spine_inversion_zero
 
-/-! ## ITEM 2: `lem:aux-ctx-add`(iii), splitting at a fixed position -/
+/-! ## `lem:aux-ctx-add`(iii): splitting at a fixed position -/
 
 /-- Lengths of the three contexts in a sum agree. -/
 theorem ctxAddU_length {u : Nat} {P Q Γ : Ctx} (h : CtxAddU u P Q Γ) :

@@ -1,6 +1,6 @@
 /-
-  Limits / negative results: Non-degenerate 4-corner iCube2 is untypeable; stuck positive normal forms; omega.
-  (Machine-checked boundary of what the Lean calculus proves; see paper/qcdtt/proofs/LEAN_GAP_REPORT.md.)
+  Limits / boundary results: Non-degenerate 4-corner iCube2 is untypeable; stuck positive normal forms; omega.
+  (Machine-checked boundaries of the formalised calculus.)
 -/
 import LeanProof.QCDTT.DStress
 import LeanProof.QCDTT.DStressCubes
@@ -21,7 +21,7 @@ namespace QCDTT.Limits.ICube2AndNF
 open QCDTT
 open DirectedCubical DerivedCells Category
 
-/-! 1. Closed normal form with positive potential d+ > 0 (counterexample to thm:cr CbV gloss) -/
+/-! 1. Closed normal form with positive potential d+ > 0 (motivating the crystal-normalisation premise of `thm:cr`) -/
 def nfPos : Term := .assocCell 4 DExamples.cell4 DExamples.cell4 DExamples.cell4
 
 theorem nfPos_typed :
@@ -180,7 +180,7 @@ theorem icube2_phase3_steps (Δ₁ Δ₂ : Nat) (t00 t01 t10 t11 : Term) (d : Bi
     rw [hend_eq] at hstep2_raw
     exact ⟨hstep1, hstep2_raw⟩
 
-/-! 5. Lean Step.congLam bug: body redex needing r*d₁ cannot step inside lam at d₂ -/
+/-! 5. Suspension of binder potential under `Step.congLam`: a body redex needing `r*d₁` does not step at `d₂` -/
 def lam_id_11 : Term := .lam 1 ⟨1, 1⟩ DStress.A (.var 0)
 def stuckLamBody2 : Term := .app 1 ⟨1, 1⟩ lam_id_11 (.var 0)
 def stuckLam2 : Term := .lam 1 ⟨1, 1⟩ DStress.A stuckLamBody2

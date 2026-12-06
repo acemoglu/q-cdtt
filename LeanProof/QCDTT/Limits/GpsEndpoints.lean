@@ -1,6 +1,6 @@
 /-
-  Limits / negative results: Hom typability does not imply endpoint typability in DHasType.
-  (Machine-checked boundary of what the Lean calculus proves; see paper/qcdtt/proofs/LEAN_GAP_REPORT.md.)
+  Limits / boundary results: Hom typability does not imply endpoint typability in bare `DHasType`
+  (endpoint typability is provided by `DIsType.hom` in `DTypeForm.lean`).
 -/
 import LeanProof.QCDTT.DStress
 import LeanProof.QCDTT.DStressCubes

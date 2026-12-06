@@ -1,6 +1,6 @@
 /-
-  Limits / negative results: Boundary of subject migration: r=1 redex with Δ>0, Cong-Lam mismatch, inv-cancel with wrong endpoint.
-  (Machine-checked boundary of what the Lean calculus proves; see paper/qcdtt/proofs/LEAN_GAP_REPORT.md.)
+  Limits / boundary results: Boundary of subject migration: r=1 redex with Δ>0,
+  binder-potential suspension under `Cong-Lam`, and untyped `Inv-Cancel` with wrong endpoint.
 -/
 import LeanProof.QCDTT.DStress
 import LeanProof.QCDTT.DStressCubes
@@ -188,8 +188,8 @@ theorem ce_reduct_untypable :
   fun _ _ _ _ h => ce_reduct_untypable_aux h (tickAmount 1 ⟨0, 1⟩) ce_g rfl
 
 /-!
-  2. `Step.congLam` mismatch: well-typed `lam_term` steps under paper `Cong-Lam`,
-     but cannot take ANY `Step` in Lean!
+  2. Suspension of binder potential under `Step.congLam`: `lam_body` steps at the full
+     body bidegree `d₂ + r*d₁`, whereas `lam_term` does not spend `r*d₁` under `Cong-Lam`.
 -/
 def lam_body : Term := .app 1 ⟨1, 0⟩ ce_g (.var 0)
 def lam_term : Term := .lam 1 ⟨1, 0⟩ (.base 0) lam_body
@@ -199,7 +199,7 @@ theorem lam_term_typed :
   DHasType.lam .runtime [] 1 (.base 0) (.base 0) lam_body ⟨1, 0⟩ ⟨1, 0⟩
     (by simp [Ty.Scoped]) ce_lam_body_typed (fun _ => by simp [Ty.Occurs, Ty.occurs])
 
-theorem lam_body_steps_paper :
+theorem lam_body_steps_full :
     Step lam_body ((⟨1, 0⟩ : Bidegree) + 1 * (⟨1, 0⟩ : Bidegree)) (.tick 1 (.var 0))
       (Bidegree.shift 1 ((⟨1, 0⟩ : Bidegree) + 1 * (⟨1, 0⟩ : Bidegree))) := by
   have h := Step.beta 1 ⟨1, 0⟩ ⟨1, 0⟩ (.base 0) (.var 0) (.var 0) ⟨0, 0⟩ (by decide)

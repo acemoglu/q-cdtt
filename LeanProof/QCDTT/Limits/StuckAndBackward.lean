@@ -1,6 +1,7 @@
 /-
-  Limits / negative results: Closed typed stuck normal forms with positive potential, and backward Hom cells via transport/dirJ (formalised limits of the calculus: no progress theorem; irreversibility is generator-level only).
-  (Machine-checked boundary of what the Lean calculus proves; see paper/qcdtt/proofs/LEAN_GAP_REPORT.md.)
+  Limits / boundary results: Closed typed stuck normal forms with positive potential,
+  and backward Hom cells via transport/dirJ (formalised limits of the calculus:
+  no general progress theorem; irreversibility is generator-level only).
 -/
 import LeanProof.QCDTT.DStress
 import LeanProof.QCDTT.DStressCubes

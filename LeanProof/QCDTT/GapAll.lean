@@ -1,7 +1,7 @@
 /-
-  Gap closures for the paper/Lean alignment (see paper/qcdtt/proofs/PAPER_LEAN_MAP.md).
+  Supplementary verification modules for the paper/Lean alignment.
   Each module only adds new declarations on top of `LeanProof.QCDTT`; no existing
-  declaration is changed. Imported from the library root `LeanProof.lean`.
+  declaration is changed. Configured as a library root in `lakefile.toml`.
 -/
 import LeanProof.QCDTT.Gap.T
 import LeanProof.QCDTT.Gap.Gps
